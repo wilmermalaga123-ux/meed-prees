@@ -1,0 +1,39 @@
+LEVELMED - PAQUETE DE MEJORAS COMPLETAS
+=======================================
+
+1. RESUMEN DE CORRECCIONES Y MEJORAS INCLUIDAS
+- Carga de archivos multimedia locales (/media/) y Pagos QR:
+    * meetwin/settings.py fija MEDIA_URL = '/media/' (con barra inicial, evitando rutas relativas 404 en /suscripciones/ o /cobrador/) y meetwin/urls.py sirve MEDIA_URL directamente en desarrollo y producción local cuando Supabase está desactivado.
+    * apps/suscripciones: validación JPG/PNG/WebP (máx. 8 MB), compresión automática con Pillow a WebP liviano al subir comprobantes y QR, reemplazo limpio del QR anterior y depuración automática de comprobantes al rechazar (más opción y botón de limpieza masiva tras aprobar).
+- Gestión de Usuarios y Roles (/usuarios/ + Panel Admin):
+    * CRUD completo para crear, editar y activar/desactivar cuentas de Estudiante, Docente, Cobrador y Admin con contraseña y correo electrónico desde Gestión de Usuarios y desde el Panel Admin.
+    * Cola de aprobación para Docentes/Cobradores y botón directo a /usuarios/.
+- Studio Interactivo SVG:
+    * Sub-escenario Clínico vinculado por Fase: cada fase tiene su propio interruptor "Sub-escenario Clínico" y conmutador de lienzo ("Escenario Base" <-> "Sub-escenario Clínico") con botón para clonar piezas del escenario base al clínico.
+    * Botones "★ Rápida" (piezas fijadas locales y del servidor), "Limpiar filtros", "🧹 Limpiar piezas" y "⚡ Añadir predeterminados" totalmente funcionales.
+    * Selector de sonido por pieza con prueba instantánea ("🔊 Probar") y etiquetas con fondo transparente configurable.
+- Formatos multimedia soportados (Editor SVG, Biblioteca e Imagen Hero de Portada):
+    * Vectores: .svg (estático y animado por SMIL / CSS).
+    * Ráster animado: .gif (animado), .apng (PNG animado), .webp (animado y estático).
+    * Video transparente o bucle corto: .mp4, .webm.
+    * Ráster estático: .png, .jpg, .jpeg.
+    (El compresor del navegador respeta automáticamente GIF, APNG, WebP, SVG, MP4 y WebM para que no pierdan sus fotogramas animados).
+- Panel Admin - Refrán Diario, Mensaje Motivador e Imagen Principal:
+    * Checkboxes independientes para elegir en qué lugares se muestra el Mensaje Motivador y el Refrán (Portada pública, Entrada Estudiante, Mi Perfil).
+    * Soporte completo en Portada (home.html) para imagen estática, GIF/APNG/WebP animado, SVG animado o video MP4/WebM en bucle, con ilustración SVG de respaldo integrada si aún no subes archivo.
+- Libros, Temas, Biblioteca, Contenidos y Progreso:
+    * Templates completos para /materias/, /materias/<id>/temas/, /temas/, /contenido/admin/contenidos/, /contenido/biblioteca/ y /contenido/progreso/.
+- Evaluaciones, Banco de Preguntas y Retos:
+    * Buscador de preguntas del banco dentro del Creador Rápido de Exámenes y vista /examenes/gestion-retos/.
+    * Aislamiento estricto por Universidad en exámenes institucionales y medallas personalizables PNG/SVG/WebP.
+
+2. PASOS PARA APLICARLO EN WINDOWS (POWERSHELL)
+Paso 1: Haz una copia de seguridad de tu carpeta Sistema-MeedPred.
+Paso 2: Descomprime levelmed_mejoras_completas.zip dentro de Sistema-MeedPred/ sobrescribiendo los archivos indicados (NO sobrescribe tu .env ni tu base de datos).
+Paso 3: En PowerShell ejecuta CADA comando por separado (uno por línea, NO uses &&):
+
+python manage.py makemigrations cuentas suscripciones evaluaciones flashcards_premium libros_interactivos contenido
+python manage.py migrate
+python manage.py collectstatic --noinput
+python manage.py check
+python manage.py runserver 0.0.0.0:8000
